@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Carpet Area</label>
+        <input type="number"
+               step="any"
+               name="carpet_area"
+               placeholder="e.g. 1200"
+               required>
+
+        <label>Bathrooms</label>
+        <input type="number"
+               step="any"
+               name="bathroom"
+               placeholder="e.g. 2"
+               required>
+
+        <label>Balconies</label>
+        <input type="number"
+               step="any"
+               name="balcony"
+               placeholder="e.g. 1">
+
+        <label>BHK</label>
+        <input type="number"
+               step="any"
+               name="bhk"
+               placeholder="e.g. 3"
+               required>
+
+        <label>Floor Number</label>
+        <input type="number"
+               step="any"
+               name="floor_number"
+               placeholder="e.g. 5">
+
+        <label>Total Floors</label>
+        <input type="number"
+               step="any"
+               name="total_floor"
+               placeholder="e.g. 12">
+
+        <label>Location Frequency</label>
+        <input type="number"
+               step="any"
+               name="location_freq"
+               placeholder="e.g. 250">
+
+        <label>Location Price Level</label>
+        <input type="number"
+               step="any"
+               name="location_price_level"
+               placeholder="e.g. 3">
+
+        <label>Transaction Type</label>
+        <select name="transaction" required>
+            <option value="">Select Transaction</option>
+            <option value="Resale">Resale</option>
+            <option value="New Property">New Property</option>
+        </select>
+
+        <label>Furnishing</label>
+        <select name="furnishing" required>
+            <option value="">Select Furnishing</option>
+            <option value="Furnished">Furnished</option>
+            <option value="Semi-Furnished">Semi-Furnished</option>
+            <option value="Unfurnished">Unfurnished</option>
+        </select>
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+              </form>
+
+              <div id="result" class="result"></div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+       const form = document.querySelector("form");
+       const resultEl = document.getElementById("result");
+
+       form.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              resultEl.textContent = "Calculating...";
+              resultEl.className = "result";
+
+              const formData = new FormData(form);
+              const payload = {};
+              for (const [k, v] of formData.entries()) payload[k] = v;
+
+              try {
+                     const resp = await fetch("/predict", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(payload),
+                     });
+
+                     if (!resp.ok) {
+                            const txt = await resp.text().catch(() => null);
+                            resultEl.textContent = txt || "Prediction failed.";
+                            resultEl.className = "result error";
+                            return;
+                     }
+
+                     const txt = await resp.text();
+                     resultEl.innerHTML = `<strong>${txt}</strong>`;
+                     resultEl.className = "result";
+              } catch (err) {
+                     console.error(err);
+                     resultEl.textContent = "Unable to reach server.";
+                     resultEl.className = "result error";
+              }
+       });
+});
+</script>
+
+</body>
+</html>

@@ -111,16 +111,15 @@ document.addEventListener("DOMContentLoaded", () => {
                             body: JSON.stringify(payload),
                      });
 
+                     const data = await resp.json();
                      if (!resp.ok) {
-                            const txt = await resp.text().catch(() => null);
-                            resultEl.textContent = txt || "Prediction failed.";
+                            resultEl.textContent = data.error || "Prediction failed.";
                             resultEl.className = "result error";
                             return;
                      }
 
-                     const txt = await resp.text();
-                     resultEl.innerHTML = `<strong>${txt}</strong>`;
-                     resultEl.className = "result";
+                     resultEl.innerHTML = `<strong>Estimated Price: ₹ ${Number(data.estimated_price).toLocaleString()}</strong>`;
+                     resultEl.className = "result success";
               } catch (err) {
                      console.error(err);
                      resultEl.textContent = "Unable to reach server.";

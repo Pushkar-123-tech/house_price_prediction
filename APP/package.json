@@ -1,18 +1,19 @@
 {
-  "name": "app",
+  "name": "house-price-app",
   "version": "1.0.0",
-  "description": "",
+  "description": "House price prediction web app",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
-  "keywords": [],
+  "engines": {
+    "node": "20.x"
+  },
+  "keywords": ["house price", "machine learning", "prediction"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "body-parser": "^2.2.2",
     "express": "^5.2.1"
   }
 }

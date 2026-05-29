@@ -1,8 +1,5 @@
 services:
   - type: web
     name: house-price-app
-    env: node
-    buildCommand: |
-      npm install
-      pip install -r requirements.txt
-    startCommand: node server.js
+    env: docker
+    dockerfilePath: Dockerfile

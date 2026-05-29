@@ -1,0 +1,12 @@
+node_modules
+__pycache__
+.ipynb_checkpoints
+*.pyc
+*.pyo
+npm-debug.log
+.git
+.gitignore
+*.log
+dataset
+notebooks
+pickle
